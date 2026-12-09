@@ -32,7 +32,7 @@ export async function handleMessages(request, env) {
 
     try {
       const body = await request.json();
-      const message  = (body.message || '').trim().slice(0, 500);
+      const message  = (body.message || '').trim().slice(0, 2000);
       const clientId = (body.clientId || '').slice(0, 80) || null;
       if (!message) return errorResponse('Empty message', 400, env);
 
